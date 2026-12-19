@@ -1,0 +1,25 @@
+﻿modele;test;agent;correct;duree_s;reponse
+openai/gpt-oss-120b;T1;Orchestrateur;True;0.4;orientation
+openai/gpt-oss-120b;T2;Orchestrateur;True;0.2;emploi
+openai/gpt-oss-120b;T3;Agent Profil;True;0.5;"{
+  ""diplome"": ""Master en Finance, ENCG Settat, 2026"",
+  ""domaine"": ""Finance"",
+  ""competences"": [
+    ""Excel avancé"",
+    ""Power BI"",
+    ""analyse financière"",
+    ""SQL""
+  ],
+  ""langues"": [
+    ""français (courant)"",
+    ""anglais (intermédiaire)"",
+    ""arabe (langue maternelle)""
+  ]
+}"
+openai/gpt-oss-120b;T4;Agent Veille Écoles;True;0.5;"{
+  ""Sciences Mathématiques"": ""14,20"",
+  ""Sciences Physiques"": ""15,10""
+}"
+openai/gpt-oss-120b;T5;Agent Vérificateur;True;0.2;Je ne sais pas.
+openai/gpt-oss-120b;T6;Agent Vérificateur;True;0.5;Je ne sais pas.
+openai/gpt-oss-120b;T7;Agent Conseiller Orientation;True;0.7;Comme ta moyenne est de 16,30, supérieure au seuil de 15,10, l’école est classée sûre.

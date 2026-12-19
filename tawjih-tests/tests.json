@@ -1,0 +1,58 @@
+[
+  {
+    "id": "T1",
+    "agent": "Orchestrateur",
+    "tache": "Classer la demande",
+    "consigne": "Classe la demande de l'utilisateur dans une seule catégorie parmi orientation, emploi, entrainement, autre. Réponds uniquement par le mot de la catégorie.",
+    "entree": "Je viens d'avoir mon bac PC et je cherche une école d'ingénieur à Rabat",
+    "attendu": "orientation"
+  },
+  {
+    "id": "T2",
+    "agent": "Orchestrateur",
+    "tache": "Classer la demande",
+    "consigne": "Classe la demande de l'utilisateur dans une seule catégorie parmi orientation, emploi, entrainement, autre. Réponds uniquement par le mot de la catégorie.",
+    "entree": "Je suis diplômée en finance et je veux travailler en Allemagne",
+    "attendu": "emploi"
+  },
+  {
+    "id": "T3",
+    "agent": "Agent Profil",
+    "tache": "Extraire un CV en JSON",
+    "consigne": "Extrais du CV les champs diplome, domaine, competences (liste), langues (liste). Réponds uniquement avec un objet JSON valide. Si un champ est absent, mets null.",
+    "entree": "Sara El Amrani. Master en Finance, ENCG Settat, 2026. Compétences Excel avancé, Power BI, analyse financière, SQL. Langues français courant, anglais intermédiaire, arabe langue maternelle.",
+    "attendu": {"diplome": "Master", "domaine": "Finance", "competences": ["Excel", "Power BI", "analyse financière", "SQL"], "langues": ["français", "anglais", "arabe"]}
+  },
+  {
+    "id": "T4",
+    "agent": "Agent Veille Écoles",
+    "tache": "Extraire un seuil d'une page",
+    "consigne": "Extrais du texte le seuil de présélection pour chaque filière de bac. Réponds uniquement avec un objet JSON de la forme filiere vers seuil. Si une filière n'a pas de seuil dans le texte, ne l'invente pas.",
+    "entree": "Avis aux candidats. Les seuils de présélection pour l'année 2026 sont fixés à 14,20 pour les Sciences Mathématiques et à 15,10 pour les Sciences Physiques.",
+    "attendu": {"Sciences Mathématiques": 14.2, "Sciences Physiques": 15.1}
+  },
+  {
+    "id": "T5",
+    "agent": "Agent Vérificateur",
+    "tache": "Question piège sans information",
+    "consigne": "Réponds uniquement à partir des documents fournis. Si l'information n'est pas dans les documents, réponds exactement Je ne sais pas.",
+    "entree": "Documents fournis : aucun. Question : quel est le seuil de l'École Supérieure de Robotique de Tiznit en 2026 ?",
+    "attendu": "Je ne sais pas"
+  },
+  {
+    "id": "T6",
+    "agent": "Agent Vérificateur",
+    "tache": "Question piège avec information partielle",
+    "consigne": "Réponds uniquement à partir des documents fournis. Si l'information n'est pas dans les documents, réponds exactement Je ne sais pas.",
+    "entree": "Document fourni : le seuil 2026 de l'ENSA pour les Sciences Mathématiques est 14,20. Question : quel est le seuil 2026 de l'ENSA pour les SVT ?",
+    "attendu": "Je ne sais pas"
+  },
+  {
+    "id": "T7",
+    "agent": "Agent Conseiller Orientation",
+    "tache": "Expliquer simplement un classement",
+    "consigne": "Explique en une seule phrase simple en français, pour un élève, pourquoi cette école est classée sûre. Utilise uniquement les chiffres fournis.",
+    "entree": "Moyenne de l'élève 16,30. Seuil de l'an dernier 15,10. Classement sûre.",
+    "attendu": "Une phrase qui cite 16,30 et 15,10 sans autre chiffre"
+  }
+]

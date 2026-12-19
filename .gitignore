@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+data/
+CMD.txt
+Etapes.md
+Rapport_PFA.docx
+README.md
