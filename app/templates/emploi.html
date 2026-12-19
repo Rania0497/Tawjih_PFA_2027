@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bandeau, vide %}
+{% block titre %}Emploi{% endblock %}
+
+{% block contenu %}
+{{ bandeau('a-propos', "Recherche d'emploi", "Les offres d'emploi", "Au Maroc et à l'étranger, avec les contacts officiels de chaque entreprise.") }}
+
+<form method="get" action="/emploi" class="filtres" role="search">
+  <div class="champ">
+    <label for="q">Poste</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Par exemple data analyst">
+  </div>
+  <div class="champ">
+    <label for="pays">Pays</label>
+    <select id="pays" name="pays">
+      <option value="">Tous</option>
+      {% for p in tous_pays %}<option value="{{ p }}" {% if p == pays %}selected{% endif %}>{{ p }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="champ champ-bouton"><button type="submit" class="btn btn-vert">Rechercher</button></div>
+</form>
+
+<section class="liste">
+  {% for o in offres %}
+    <a class="ligne-resultat lien-bloc" href="/offres/{{ o.id }}">
+      <div class="ligne-entete">
+        <div>
+          <h3>{{ o.titre }}</h3>
+          <p class="petit">{{ o.entreprise or "Entreprise non précisée" }}, {{ o.ville or "" }} {{ o.pays or "" }}</p>
+        </div>
+        {% if o.type_contrat %}<span class="badge">{{ o.type_contrat }}</span>{% endif %}
+      </div>
+    </a>
+  {% else %}
+    {% call vide("Aucune offre pour l'instant", "Les offres seront collectées automatiquement par l'Agent Veille Emploi à l'étape 16. En attendant, vous pouvez préparer votre profil.") %}
+      <a href="/profil" class="btn btn-vert">Préparer mon profil</a>
+    {% endcall %}
+  {% endfor %}
+</section>
+{% endblock %}

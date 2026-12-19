@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+
+{% block contenu %}
+<section class="etat-vide">
+  <span class="surtitre">Erreur {{ code }}</span>
+  <h1 class="titre-page">{{ titre }}</h1>
+  <p>{{ "Cette page n'existe pas ou a été déplacée." if code == 404 else "Réessayez dans un instant." }}</p>
+  <a href="/" class="btn btn-rouge">Retour à l'accueil</a>
+</section>
+{% endblock %}

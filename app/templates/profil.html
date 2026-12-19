@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block titre %}Mon profil{% endblock %}
+
+{% block contenu %}
+<section>
+  <span class="surtitre">Mon profil</span>
+  <h1 class="titre-page">Vos informations</h1>
+  <p class="intro">Ces informations servent uniquement à vous recommander des écoles ou des offres. Une case laissée vide n'est jamais remplacée par une valeur inventée.</p>
+
+  <form method="post" action="/profil/parcours" class="ligne-parcours">
+    <label for="parcours">Votre parcours</label>
+    <select id="parcours" name="parcours">
+      <option value="bac" {% if utilisateur.parcours == 'bac' %}selected{% endif %}>Orientation après le bac</option>
+      <option value="emploi" {% if utilisateur.parcours == 'emploi' %}selected{% endif %}>Recherche d'emploi</option>
+    </select>
+    <button type="submit" class="btn btn-contour btn-petit">Changer</button>
+  </form>
+</section>
+
+{% if utilisateur.parcours == 'bac' %}
+<section class="carte carte-rouge">
+  <h2>Profil bachelier</h2>
+  <form method="post" action="/profil/bac" class="formulaire grille-formulaire">
+    <div class="champ champ-large">
+      <label for="filiere_bac">Filière du bac</label>
+      <select id="filiere_bac" name="filiere_bac" required>
+        <option value="">Choisir</option>
+        {% for code, nom in filieres.items() %}
+          <option value="{{ code }}" {% if profil_bac and profil_bac.filiere_bac == code %}selected{% endif %}>{{ nom }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="champ">
+      <label for="note_national">Note de l'examen national</label>
+      <input id="note_national" name="note_national" inputmode="decimal" placeholder="sur 20"
+             value="{{ profil_bac.note_national if profil_bac and profil_bac.note_national is not none else '' }}">
+    </div>
+    <div class="champ">
+      <label for="note_regional">Note de l'examen régional</label>
+      <input id="note_regional" name="note_regional" inputmode="decimal" placeholder="sur 20"
+             value="{{ profil_bac.note_regional if profil_bac and profil_bac.note_regional is not none else '' }}">
+    </div>
+    <div class="champ">
+      <label for="moyenne_generale">Moyenne générale (si vous n'avez pas le détail)</label>
+      <input id="moyenne_generale" name="moyenne_generale" inputmode="decimal" placeholder="sur 20"
+             value="{{ profil_bac.moyenne_generale if profil_bac and profil_bac.moyenne_generale is not none else '' }}">
+    </div>
+    <div class="champ">
+      <label for="ville">Ville</label>
+      <input id="ville" name="ville" value="{{ profil_bac.ville or '' if profil_bac else '' }}">
+    </div>
+    <div class="champ">
+      <label for="budget">Budget</label>
+      <select id="budget" name="budget">
+        <option value="">Indifférent</option>
+        <option value="public" {% if profil_bac and profil_bac.budget == 'public' %}selected{% endif %}>Écoles publiques seulement</option>
+        <option value="prive" {% if profil_bac and profil_bac.budget == 'prive' %}selected{% endif %}>Privé possible</option>
+      </select>
+    </div>
+    <div class="champ champ-large">
+      <label for="centres_interet">Centres d'intérêt</label>
+      <input id="centres_interet" name="centres_interet" placeholder="Séparés par des virgules, par exemple informatique, santé, commerce"
+             value="{{ profil_bac.centres_interet | join(', ') if profil_bac else '' }}">
+    </div>
+    <p class="aide champ-large">La moyenne de présélection est calculée ainsi, 75 % de la note nationale plus 25 % de la note régionale.</p>
+    <div class="champ-large"><button type="submit" class="btn btn-rouge">Enregistrer et voir mes recommandations</button></div>
+  </form>
+</section>
+{% else %}
+<section class="carte carte-verte">
+  <h2>Profil diplômé</h2>
+  <form method="post" action="/profil/emploi" class="formulaire grille-formulaire">
+    <div class="champ">
+      <label for="domaine">Domaine</label>
+      <input id="domaine" name="domaine" placeholder="Par exemple finance, data, génie civil"
+             value="{{ profil_emploi.domaine or '' if profil_emploi else '' }}" required>
+    </div>
+    <div class="champ">
+      <label for="niveau_diplome">Niveau de diplôme</label>
+      <input id="niveau_diplome" name="niveau_diplome" placeholder="Par exemple Master, diplôme d'ingénieur"
+             value="{{ profil_emploi.niveau_diplome or '' if profil_emploi else '' }}">
+    </div>
+    <div class="champ champ-large">
+      <label for="competences">Compétences</label>
+      <input id="competences" name="competences" placeholder="Séparées par des virgules"
+             value="{{ profil_emploi.competences | join(', ') if profil_emploi else '' }}">
+    </div>
+    <div class="champ">
+      <label for="langues">Langues</label>
+      <input id="langues" name="langues" placeholder="Par exemple français, anglais, arabe"
+             value="{{ profil_emploi.langues | join(', ') if profil_emploi else '' }}">
+    </div>
+    <div class="champ">
+      <label for="type_contrat">Type de contrat</label>
+      <input id="type_contrat" name="type_contrat" placeholder="CDI, CDD, stage"
+             value="{{ profil_emploi.type_contrat or '' if profil_emploi else '' }}">
+    </div>
+    <div class="champ">
+      <label for="pays_vises">Pays visés</label>
+      <input id="pays_vises" name="pays_vises" placeholder="Maroc, Allemagne"
+             value="{{ profil_emploi.pays_vises | join(', ') if profil_emploi else '' }}">
+    </div>
+    <div class="champ">
+      <label for="villes_visees">Villes visées</label>
+      <input id="villes_visees" name="villes_visees" placeholder="Rabat, Casablanca"
+             value="{{ profil_emploi.villes_visees | join(', ') if profil_emploi else '' }}">
+    </div>
+    <p class="aide champ-large">Le dépôt du CV et sa lecture automatique par l'Agent Profil arrivent à l'étape 12.</p>
+    <div class="champ-large"><button type="submit" class="btn btn-vert">Enregistrer mon profil</button></div>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

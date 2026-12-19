@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bloc_photo %}
+{% block titre %}Créer un compte{% endblock %}
+
+{% block contenu %}
+<section class="auth">
+  {{ bloc_photo('connexion', "Patio d'une faculté de l'Université Cadi Ayyad", 'auth-photo') }}
+  <div class="auth-formulaire">
+    <span class="surtitre">Nouveau compte</span>
+    <h1>Créer un compte</h1>
+    <p>Gratuit. Vos données servent uniquement à vous conseiller et peuvent être supprimées à tout moment.</p>
+
+    {% if erreurs %}
+      <div class="alerte alerte-erreur" role="alert">
+        <strong>Le formulaire contient des erreurs</strong>
+        <ul>{% for e in erreurs %}<li>{{ e }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+
+    <form method="post" action="/inscription" class="formulaire">
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" value="{{ valeurs.nom or '' }}" autocomplete="name" required>
+
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" value="{{ valeurs.email or '' }}" autocomplete="email" required>
+
+      <label for="mot_de_passe">Mot de passe</label>
+      <input id="mot_de_passe" name="mot_de_passe" type="password" minlength="8" autocomplete="new-password" required>
+      <span class="aide">Au moins 8 caractères.</span>
+
+      <label for="confirmation">Confirmer le mot de passe</label>
+      <input id="confirmation" name="confirmation" type="password" minlength="8" autocomplete="new-password" required>
+
+      <fieldset class="choix">
+        <legend>Votre situation</legend>
+        <label class="option">
+          <input type="radio" name="parcours" value="bac" {% if valeurs.parcours != 'emploi' %}checked{% endif %}>
+          <span><strong>Je viens d'avoir mon bac</strong> et je cherche une école</span>
+        </label>
+        <label class="option">
+          <input type="radio" name="parcours" value="emploi" {% if valeurs.parcours == 'emploi' %}checked{% endif %}>
+          <span><strong>J'ai un diplôme</strong> et je cherche un emploi</span>
+        </label>
+      </fieldset>
+
+      <label class="case">
+        <input type="checkbox" name="consentement" value="oui" required>
+        <span>J'accepte que Tawjih utilise mes données pour me conseiller, conformément à la <a href="/confidentialite">politique de confidentialité</a> (loi 09-08).</span>
+      </label>
+
+      <button type="submit" class="btn btn-vert btn-large">Créer mon compte</button>
+    </form>
+    <p class="petit">Déjà inscrit ? <a href="/connexion">Se connecter</a></p>
+  </div>
+</section>
+{% endblock %}

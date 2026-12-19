@@ -1,0 +1,224 @@
+/* style.css : charte graphique de Tawjih (rouge et vert du Maroc, zellige, police à empattements) */
+
+/* ---------- Couleurs et polices, définies une seule fois ---------- */
+:root {
+  --rouge: #9E1F2B;
+  --rouge-fonce: #7E1822;
+  --vert: #2D6A4F;
+  --vert-fonce: #1F4D39;
+  --blanc: #FFFFFF;
+  --beige: #F6F4EF;
+  --sable: #E9E4DA;
+  --bordure: #E3E0D9;
+  --texte: #1F2421;
+  --texte-2: #5A605C;
+  --police: 'Source Serif 4', Georgia, serif;
+  --rayon: 4px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--police); color: var(--texte); background: var(--beige); }
+a { color: var(--vert); }
+a:hover { color: var(--vert-fonce); }
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h2 { font-size: 26px; margin: 6px 0 10px; }
+h3 { font-size: 19px; }
+p { line-height: 1.7; color: var(--texte-2); margin: 0 0 10px; }
+hr { border: 0; border-top: 1px solid var(--bordure); margin: 0; }
+:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
+
+.conteneur { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.aller-contenu { position: absolute; left: -9999px; }
+.aller-contenu:focus { left: 12px; top: 12px; background: var(--blanc); padding: 8px 12px; z-index: 10; }
+
+/* ---------- Filet du haut et en-tête ---------- */
+.filet { display: flex; height: 4px; }
+.filet span { flex: 1; background: var(--rouge); }
+.filet span + span { background: var(--vert); }
+
+.entete { background: var(--blanc); border-bottom: 1px solid var(--bordure); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; padding-bottom: 14px; }
+.logo { display: flex; flex-direction: column; text-decoration: none; }
+.logo-nom { font-size: 25px; font-weight: 700; color: var(--vert); line-height: 1.1; }
+.logo-slogan { font-size: 12px; color: var(--texte-2); }
+.nav-liens { display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; }
+.nav-liens a { color: var(--texte-2); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav-liens a:hover { color: var(--texte); }
+.nav-liens a.actif { color: var(--texte); font-weight: 600; border-bottom-color: var(--rouge); }
+.nav-compte { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.nav-compte form { margin: 0; }
+.lien-simple { font-size: 14px; color: var(--texte); }
+.lien-compte { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texte); text-decoration: none; font-weight: 600; }
+.lien-compte.actif { color: var(--rouge); }
+.pastille { width: 30px; height: 30px; border-radius: 50%; background: var(--vert); color: var(--blanc); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.etiquette-invite { font-size: 12px; color: var(--texte-2); border: 1px dashed #CFCAC0; padding: 3px 8px; border-radius: var(--rayon); }
+
+/* ---------- Fond zellige et colonne centrale ---------- */
+.zellige { background: var(--rouge) url('../img/zellige.svg') repeat; background-size: 96px 96px; }
+.colonne { max-width: 1040px; margin: 0 auto; background: var(--blanc); padding: 28px 28px 72px; display: flex; flex-direction: column; gap: 48px; min-height: 70vh; }
+
+/* ---------- Textes communs ---------- */
+.surtitre { display: inline-block; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600; color: var(--rouge); margin-bottom: 4px; }
+.titre-page { font-size: 34px; margin: 4px 0 12px; }
+.intro { margin: 0 0 16px; }
+.petit { font-size: 13px; }
+.aide { font-size: 13px; color: var(--texte-2); font-style: italic; }
+.texte-long { max-width: 720px; }
+.texte-long h2 { font-size: 21px; margin-top: 22px; }
+.fil { font-size: 13px; color: var(--texte-2); margin-bottom: -28px; }
+
+/* ---------- Boutons ---------- */
+.btn { display: inline-block; padding: 10px 16px; border-radius: var(--rayon); font-weight: 600; font-size: 14px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: filter .15s ease, background .15s ease; font-family: var(--police); text-align: center; }
+.btn:hover { filter: brightness(.9); }
+.btn-rouge { background: var(--rouge); color: var(--blanc); }
+.btn-vert { background: var(--vert); color: var(--blanc); }
+.btn-rouge:hover, .btn-vert:hover { color: var(--blanc); }
+.btn-contour { background: var(--blanc); color: var(--texte); border-color: #CFCAC0; }
+.btn-contour:hover { background: var(--beige); filter: none; color: var(--texte); }
+.btn-petit { padding: 7px 12px; font-size: 13px; }
+.btn-large { width: 100%; padding: 13px 16px; font-size: 15px; }
+.boutons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Photos (motif de secours si le fichier manque) ---------- */
+.photo { background-color: #DCE8E0; background-image: url('../img/zellige.svg'); background-size: cover; background-position: center; aspect-ratio: 16 / 10; display: flex; align-items: flex-end; justify-content: flex-end; }
+.photo[style] { background-size: cover; }
+.photo-manquante { font-size: 12px; background: rgba(255,255,255,.85); padding: 4px 8px; margin: 8px; color: var(--texte-2); }
+.photo-fond { position: absolute; inset: 0; aspect-ratio: auto; }
+
+/* ---------- Bandeau d'accueil ---------- */
+.hero { position: relative; min-height: 380px; display: flex; align-items: center; padding: 32px; overflow: hidden; }
+.hero-carte { position: relative; max-width: 440px; background: var(--blanc); border-top: 3px solid var(--rouge); padding: 28px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(31,36,33,.14); }
+.hero-carte h1 { font-size: 34px; line-height: 1.15; }
+.hero-carte p { margin: 0; font-size: 15px; }
+
+/* ---------- Bandeau des pages intérieures ---------- */
+.bandeau { position: relative; min-height: 220px; display: flex; align-items: flex-end; padding: 24px; overflow: hidden; }
+.bandeau-texte { position: relative; background: var(--blanc); border-top: 3px solid var(--rouge); padding: 18px 22px; max-width: 520px; box-shadow: 0 8px 24px rgba(31,36,33,.14); }
+.bandeau-texte h1 { font-size: 30px; }
+.bandeau-texte p { margin: 6px 0 0; font-size: 15px; }
+
+/* ---------- Présentation et encadré ---------- */
+.presentation { display: flex; flex-wrap: wrap; gap: 32px; }
+.presentation-texte { flex: 3 1 400px; }
+.encadre { flex: 2 1 280px; background: var(--beige); border-left: 3px solid var(--vert); padding: 20px 22px; align-self: flex-start; }
+.encadre h3 { font-size: 17px; margin-bottom: 8px; }
+.encadre p { margin: 0; padding: 10px 0; font-size: 14px; border-bottom: 1px solid var(--bordure); }
+.encadre p:last-child { border-bottom: 0; }
+.encadre strong { color: var(--texte); }
+
+/* ---------- Grilles, cartes et tuiles ---------- */
+.grille-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.grille-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.carte { border: 1px solid var(--bordure); padding: 24px; display: flex; flex-direction: column; gap: 12px; transition: box-shadow .18s ease; background: var(--blanc); }
+.carte:hover { box-shadow: 0 6px 18px rgba(31,36,33,.08); }
+.carte p { margin: 0; font-size: 14px; }
+.carte > .btn { align-self: flex-start; margin-top: auto; }
+.carte-rouge { border-top: 3px solid var(--rouge); }
+.carte-verte { border-top: 3px solid var(--vert); }
+.tuile { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--bordure); border-top: 3px solid var(--vert); text-decoration: none; color: var(--texte); transition: box-shadow .18s ease, transform .18s ease; }
+.tuile:hover { box-shadow: 0 6px 18px rgba(31,36,33,.10); transform: translateY(-2px); color: var(--texte); }
+.tuile p { margin: 0; font-size: 14px; }
+.tuile .badges { margin-top: 6px; }
+.infos p { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--bordure); font-size: 14px; }
+.infos strong { color: var(--texte); margin-right: 6px; }
+.ligne-entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.ligne-entete form { margin: 0; }
+
+/* ---------- Badges (toujours un mot écrit, jamais la couleur seule) ---------- */
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: var(--rayon); background: var(--beige); font-size: 13px; color: var(--texte); }
+.badge-sure, .badge-vert { background: #E6F0EA; color: var(--vert-fonce); font-weight: 600; }
+.badge-possible { background: #FBF1DE; color: #7A4E0E; font-weight: 600; }
+.badge-ambitieuse, .badge-rouge { background: #F6E3E5; color: var(--rouge-fonce); font-weight: 600; }
+
+/* ---------- Étapes de l'accueil ---------- */
+.etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+.etapes li { display: flex; flex-direction: column; gap: 6px; }
+.etapes .photo { margin-bottom: 6px; }
+.etapes p { margin: 0; font-size: 14px; }
+
+/* ---------- Formulaires ---------- */
+.formulaire { display: flex; flex-direction: column; gap: 8px; }
+.formulaire label { font-size: 14px; font-weight: 600; color: var(--texte); margin-top: 6px; }
+input, select, textarea { font-family: var(--police); font-size: 15px; padding: 10px 12px; border: 1px solid #CFCAC0; border-radius: var(--rayon); background: var(--blanc); color: var(--texte); width: 100%; }
+input:focus, select:focus { border-color: var(--vert); outline: 2px solid rgba(45,106,79,.25); }
+.formulaire .btn { margin-top: 12px; align-self: flex-start; }
+.formulaire .btn-large { align-self: stretch; }
+.choix { border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 12px 14px; margin: 8px 0 0; }
+.choix legend { font-weight: 600; font-size: 14px; padding: 0 4px; }
+.option, .case { display: flex; gap: 10px; align-items: flex-start; font-weight: 400 !important; font-size: 14px; color: var(--texte-2); cursor: pointer; }
+.option input, .case input { width: auto; margin-top: 4px; }
+.grille-formulaire { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 18px; }
+.champ { display: flex; flex-direction: column; gap: 6px; }
+.champ-large { grid-column: 1 / -1; }
+.ligne-parcours { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ligne-parcours select { width: auto; }
+.ligne-parcours label { font-weight: 600; font-size: 14px; }
+
+/* ---------- Filtres de recherche ---------- */
+.filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; align-items: end; padding: 18px; background: var(--beige); border: 1px solid var(--bordure); margin-top: -24px; }
+.filtres label { font-size: 13px; font-weight: 600; }
+.champ-bouton { flex-direction: row; align-items: center; gap: 12px; }
+
+/* ---------- Connexion et inscription ---------- */
+.auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border: 1px solid var(--bordure); min-height: 560px; }
+.auth-photo { aspect-ratio: auto; height: 100%; }
+.auth-formulaire { padding: 36px; display: flex; flex-direction: column; gap: 6px; }
+.auth-formulaire h1 { font-size: 30px; }
+
+/* ---------- Messages ---------- */
+.alerte { padding: 12px 16px; border-radius: var(--rayon); border-left: 4px solid; font-size: 14px; line-height: 1.6; }
+.alerte ul { margin: 6px 0 0; padding-left: 18px; }
+.alerte-succes { background: #E6F0EA; border-color: var(--vert); color: var(--vert-fonce); }
+.alerte-info { background: #FBF1DE; border-color: #B7791F; color: #5E3D0A; }
+.alerte-erreur { background: #F6E3E5; border-color: var(--rouge); color: var(--rouge-fonce); }
+.colonne > .alerte { margin-bottom: -28px; }
+
+/* ---------- Listes de résultats ---------- */
+.liste { display: flex; flex-direction: column; gap: 14px; }
+.ligne-resultat { border: 1px solid var(--bordure); border-left: 3px solid var(--vert); padding: 16px 18px; }
+.ligne-resultat p { margin: 6px 0 0; font-size: 14px; }
+.lien-bloc { text-decoration: none; color: var(--texte); display: block; }
+.lien-bloc:hover { background: var(--beige); color: var(--texte); }
+.resume { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 8px 0 12px; }
+.resume > div { background: var(--beige); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.resume-titre { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--texte-2); }
+.liste-simple { padding-left: 18px; display: flex; flex-direction: column; gap: 10px; }
+.liste-simple li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* ---------- États vides ---------- */
+.etat-vide { border: 1px dashed #CFCAC0; padding: 28px; text-align: center; background: var(--beige); display: flex; flex-direction: column; align-items: center; gap: 8px; grid-column: 1 / -1; }
+.etat-vide p { max-width: 520px; }
+
+/* ---------- Tableaux ---------- */
+.tableau-conteneur { overflow-x: auto; border: 1px solid var(--bordure); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+caption { text-align: left; padding: 10px 12px; color: var(--texte-2); }
+th { text-align: left; background: var(--beige); padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--bordure); white-space: nowrap; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+tbody tr:hover { background: #FAF9F6; }
+
+/* ---------- Pied de page ---------- */
+.pied { background: var(--beige); border-top: 1px solid var(--bordure); }
+.pied-contenu { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 18px; padding-bottom: 18px; font-size: 13px; color: var(--texte-2); }
+.pied-liens { display: flex; flex-wrap: wrap; gap: 18px; }
+.pied-liens a { color: var(--texte-2); }
+
+/* ---------- Téléphone et tablette ---------- */
+@media (max-width: 760px) {
+  .colonne { padding: 18px 16px 56px; gap: 36px; }
+  .hero { padding: 16px; min-height: 0; align-items: flex-end; padding-top: 180px; }
+  .hero-carte h1, .titre-page { font-size: 27px; }
+  .auth { grid-template-columns: 1fr; }
+  .auth-photo { height: 200px; }
+  .auth-formulaire { padding: 22px; }
+  .bandeau { padding: 14px; padding-top: 120px; }
+}
+
+/* ---------- Animations désactivées si l'utilisateur le demande ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .carte, .tuile { transition: none; }
+  .tuile:hover { transform: none; }
+}

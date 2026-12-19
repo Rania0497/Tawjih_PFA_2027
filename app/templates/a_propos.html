@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bandeau %}
+{% block titre %}À propos{% endblock %}
+
+{% block contenu %}
+{{ bandeau('a-propos', 'À propos', 'Le projet Tawjih', "Une plateforme multi-agents d'intelligence artificielle, du bac au premier emploi.") }}
+
+<section class="presentation">
+  <div class="presentation-texte">
+    <h2>Pourquoi Tawjih</h2>
+    <p>Au Maroc, les informations sur les écoles et sur les offres d'emploi sont nombreuses, mais elles sont dispersées sur des dizaines de sites, incomplètes, elles changent chaque année et ne tiennent pas compte du profil de la personne. Tawjih les rassemble, les vérifie et les adapte à chaque utilisateur.</p>
+    <h2>Notre règle numéro 1</h2>
+    <p>Quand Tawjih n'a pas une information dans une source vérifiée, il le dit. Chaque seuil, date ou frais affiche sa source et son année, et une information non confirmée porte la mention « Information à confirmer ».</p>
+  </div>
+</section>
+
+<section>
+  <span class="surtitre">Crédits</span>
+  <h2>Crédits photos</h2>
+  <p class="intro">Toutes les photos viennent de Wikimedia Commons, sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="noopener" target="_blank">CC BY-SA 4.0</a>. Elles ont été recadrées et compressées pour le site.</p>
+  <div class="tableau-conteneur">
+    <table>
+      <caption class="petit">Origine et auteur de chaque photo utilisée</caption>
+      <thead><tr><th scope="col">Photo du site</th><th scope="col">Photo d'origine</th><th scope="col">Auteur</th><th scope="col">Licence</th></tr></thead>
+      <tbody>
+        <tr><td>Accueil</td><td><a href="https://commons.wikimedia.org/wiki/File:At_Morocco_2023_40.jpg" rel="noopener" target="_blank">At Morocco 2023 40</a></td><td>Mike Peel (www.mikepeel.net)</td><td>CC BY-SA 4.0</td></tr>
+        <tr><td>À propos, Emploi</td><td><a href="https://commons.wikimedia.org/wiki/File:At_Morocco_2023_39.jpg" rel="noopener" target="_blank">At Morocco 2023 39</a></td><td>Mike Peel (www.mikepeel.net)</td><td>CC BY-SA 4.0</td></tr>
+        <tr><td>Étape 3, Connexion, Inscription</td><td><a href="https://commons.wikimedia.org/wiki/File:At_Morocco_2023_28.jpg" rel="noopener" target="_blank">At Morocco 2023 28</a></td><td>Mike Peel (www.mikepeel.net)</td><td>CC BY-SA 4.0</td></tr>
+        <tr><td>Étape 1, Écoles</td><td><a href="https://commons.wikimedia.org/wiki/File:Semlalia_Faculty_of_Science_-_Cadi_Ayyad_University_-_Marrakesh.jpg" rel="noopener" target="_blank">Semlalia Faculty of Science, Cadi Ayyad University</a></td><td>Anass Sedrati</td><td>CC BY-SA 4.0</td></tr>
+        <tr><td>Étape 2</td><td><a href="https://commons.wikimedia.org/wiki/File:Library_-_Cadi_Ayyad_University_-_Marrakesh.jpg" rel="noopener" target="_blank">Library, Cadi Ayyad University</a></td><td>Anass Sedrati</td><td>CC BY-SA 4.0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

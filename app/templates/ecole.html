@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge_fiabilite, vide %}
+{% block titre %}{{ ecole.sigle or ecole.nom }}{% endblock %}
+
+{% block contenu %}
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/ecoles">Écoles</a> <span aria-hidden="true">/</span> {{ ecole.sigle or ecole.nom }}</nav>
+
+<section class="presentation">
+  <div class="presentation-texte">
+    <span class="surtitre">{{ "École publique" if ecole.type == 'public' else "École privée" }}{% if ecole.ville %}, {{ ecole.ville }}{% endif %}</span>
+    <h1 class="titre-page">{{ ecole.nom }}</h1>
+    <p>
+      Reconnaissance par l'État
+      {% if ecole.reconnue_par_etat is none %}<em>information non disponible</em>
+      {% elif ecole.reconnue_par_etat %}<strong>oui</strong>{% else %}<strong>non</strong>{% endif %}
+    </p>
+    <p class="petit">Source de la fiche <a href="{{ source_ecole.url }}" rel="noopener" target="_blank">{{ source_ecole.nom }}</a></p>
+  </div>
+  <aside class="encadre" aria-labelledby="titre-contacts">
+    <h3 id="titre-contacts">Contacts de l'école</h3>
+    <p><strong>Site web</strong> {% if ecole.site_web %}<a href="{{ ecole.site_web }}" rel="noopener" target="_blank">{{ ecole.site_web }}</a>{% else %}<em>non disponible</em>{% endif %}</p>
+    <p><strong>Téléphone</strong> {{ ecole.telephone or "non disponible" }}</p>
+    <p><strong>E-mail</strong> {{ ecole.email or "non disponible" }}</p>
+    <p><strong>Adresse</strong> {{ ecole.adresse or "non disponible" }}</p>
+  </aside>
+</section>
+
+{% for f in formations %}
+<section class="carte carte-rouge">
+  <div class="ligne-entete">
+    <div>
+      <span class="surtitre">Formation</span>
+      <h2>{{ f.nom }}</h2>
+    </div>
+    {% if utilisateur %}
+      <form method="post" action="/favoris/{{ f.id }}">
+        <input type="hidden" name="retour" value="/ecoles/{{ ecole.id }}">
+        <button type="submit" class="btn btn-contour btn-petit">{{ "Retirer des favoris" if f.id in favoris else "Ajouter aux favoris" }}</button>
+      </form>
+    {% else %}
+      <a href="/connexion?suivant=/ecoles/{{ ecole.id }}" class="lien-simple petit">Se connecter pour l'ajouter aux favoris</a>
+    {% endif %}
+  </div>
+
+  <div class="infos">
+    <p><strong>Durée</strong> {{ f.duree or "non disponible" }}</p>
+    <p><strong>Filières du bac acceptées</strong> {{ f.filieres_bac_acceptees | join(', ') if f.filieres_bac_acceptees else "non disponible" }}</p>
+    <p><strong>Débouchés</strong> {{ f.metiers_vises | join(', ') if f.metiers_vises else "non disponible" }}</p>
+    <p><strong>Frais annuels</strong> {{ "%.0f DH" | format(f.frais_annuels) if f.frais_annuels is not none else "non disponible" }}</p>
+    <p><strong>Bourse</strong> {{ f.guide_bourse or "Information non disponible pour cette formation. Pour les écoles publiques, renseignez-vous sur la bourse nationale Minhaty auprès de l'école." }}</p>
+  </div>
+
+  <h3>Seuils de présélection</h3>
+  {% set seuils = seuils_par_formation[f.id] %}
+  {% if seuils %}
+    <div class="tableau-conteneur">
+      <table>
+        <caption class="petit">Seuils sur 20 par année et par filière du bac</caption>
+        <thead><tr><th scope="col">Année</th><th scope="col">Filière</th><th scope="col">Seuil</th><th scope="col">Fiabilité</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          {% for annee, liste in seuils.items() %}
+            {% for s in liste %}
+              <tr>
+                <td>{{ annee }}</td>
+                <td>{{ filieres.get(s.filiere_bac, s.filiere_bac) }}</td>
+                <td><strong>{{ "%.2f" | format(s.valeur) }}</strong></td>
+                <td>{{ badge_fiabilite(s.fiabilite) }}</td>
+                <td><a href="{{ sources[s.source_id].url }}" rel="noopener" target="_blank">{{ sources[s.source_id].nom }}</a></td>
+              </tr>
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>Aucun seuil connu pour cette formation.</p>
+  {% endif %}
+</section>
+{% else %}
+  {% call vide("Aucune formation enregistrée", "Les formations de cette école n'ont pas encore été collectées.") %}{% endcall %}
+{% endfor %}
+
+<section>
+  <span class="surtitre">Concours</span>
+  <h2>Anciens concours</h2>
+  {% if sujets %}
+    <ul class="liste-simple">
+      {% for s in sujets %}
+        <li>
+          <strong>{{ s.annee }}, {{ s.matiere }}</strong>
+          {% if s.fichier_pdf %}<a href="{{ s.fichier_pdf }}" class="btn btn-contour btn-petit">Télécharger le PDF</a>{% endif %}
+          {% if s.fichier_corrige %}<a href="{{ s.fichier_corrige }}" class="btn btn-contour btn-petit">Télécharger le corrigé</a>{% endif %}
+          <a href="{{ s.lien_origine }}" rel="noopener" target="_blank" class="petit">Voir sur le site source</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Aucun sujet collecté pour l'instant. L'Agent Concours les ajoutera à l'étape 15.</p>
+  {% endif %}
+</section>
+{% endblock %}

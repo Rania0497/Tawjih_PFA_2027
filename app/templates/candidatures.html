@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import vide %}
+{% block titre %}Mes candidatures{% endblock %}
+
+{% block contenu %}
+<section>
+  <span class="surtitre">Emploi</span>
+  <h1 class="titre-page">Mes candidatures</h1>
+  {% if lignes %}
+    <div class="tableau-conteneur">
+      <table>
+        <caption class="petit">Suivi de vos candidatures</caption>
+        <thead><tr><th scope="col">Poste</th><th scope="col">Entreprise</th><th scope="col">État</th><th scope="col">Envoyée le</th></tr></thead>
+        <tbody>
+          {% for c, o in lignes %}
+            <tr>
+              <td><a href="/offres/{{ o.id }}">{{ o.titre }}</a></td>
+              <td>{{ o.entreprise or "" }}</td>
+              <td><span class="badge">{{ c.statut | replace('_', ' ') }}</span></td>
+              <td>{{ c.date_envoi.strftime('%d/%m/%Y') if c.date_envoi else "pas encore envoyée" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    {% call vide("Aucune candidature", "Vos candidatures apparaîtront ici dès que l'atelier de candidature sera disponible.") %}
+      <a href="/emploi" class="btn btn-vert">Voir les offres</a>
+    {% endcall %}
+  {% endif %}
+</section>
+{% endblock %}

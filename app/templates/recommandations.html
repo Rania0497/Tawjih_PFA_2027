@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_macros.html" import badge_fiabilite, vide %}
+{% block titre %}Mes recommandations{% endblock %}
+
+{% block contenu %}
+<section>
+  <span class="surtitre">Orientation</span>
+  <h1 class="titre-page">Mes recommandations</h1>
+
+  {% if moyenne is none %}
+    {% call vide("Profil incomplet", "Indiquez votre filière et vos notes pour que Tawjih calcule votre moyenne de présélection.") %}
+      <a href="/profil" class="btn btn-rouge">Compléter mon profil</a>
+    {% endcall %}
+  {% else %}
+    <div class="resume">
+      <div><span class="resume-titre">Filière</span><strong>{{ filieres[profil.filiere_bac] }}</strong></div>
+      <div><span class="resume-titre">Moyenne de présélection</span><strong>{{ "%.2f" | format(moyenne) }} sur 20</strong></div>
+      <div><span class="resume-titre">Formations trouvées</span><strong>{{ resultats | length }}</strong></div>
+    </div>
+    <p class="aide">Classement calculé à partir du dernier seuil connu de chaque formation. Sûre, au moins 1 point au-dessus. Possible, entre le seuil et 1 point au-dessus. Ambitieuse, jusqu'à 1 point en dessous. Les seuils changent chaque année, vérifiez toujours sur le site officiel.</p>
+  {% endif %}
+</section>
+
+{% if moyenne is not none %}
+<section class="liste">
+  {% for r in resultats %}
+    <article class="ligne-resultat">
+      <div class="ligne-entete">
+        <div>
+          <h3><a href="/ecoles/{{ r.ecole.id }}">{{ r.ecole.nom }}</a></h3>
+          <p class="petit">{{ r.formation.nom }}, {{ r.ecole.ville }}</p>
+        </div>
+        <span class="badge badge-{{ r.categorie }}">{{ {'sure': 'Sûre', 'possible': 'Possible', 'ambitieuse': 'Ambitieuse'}[r.categorie] }}</span>
+      </div>
+      <p>{{ r.explication }}</p>
+      <p class="petit">Source {{ r.source.nom }} {{ badge_fiabilite(r.seuil.fiabilite) }}</p>
+    </article>
+  {% else %}
+    {% call vide("Aucune formation trouvée", "La base ne contient pas encore de seuil pour votre filière proche de votre moyenne. De nouvelles écoles seront ajoutées par l'Agent Veille Écoles.") %}
+      <a href="/ecoles" class="btn btn-contour">Parcourir toutes les écoles</a>
+    {% endcall %}
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

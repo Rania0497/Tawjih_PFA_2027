@@ -1,0 +1,36 @@
+{# Petits morceaux réutilisés dans plusieurs pages #}
+
+{% macro bloc_photo(nom, texte, classe='') -%}
+  {% set adresse = photo(nom) %}
+  <div class="photo {{ classe }}" role="img" aria-label="{{ texte }}"
+       {% if adresse %}style="background-image: url('{{ adresse }}')"{% endif %}>
+    {% if not adresse %}<span class="photo-manquante">Photo à déposer, {{ nom }}.jpg</span>{% endif %}
+  </div>
+{%- endmacro %}
+
+{% macro bandeau(nom_photo, surtitre, titre, texte='') -%}
+  <section class="bandeau">
+    {{ bloc_photo(nom_photo, titre, 'photo-fond') }}
+    <div class="bandeau-texte">
+      <span class="surtitre">{{ surtitre }}</span>
+      <h1>{{ titre }}</h1>
+      {% if texte %}<p>{{ texte }}</p>{% endif %}
+    </div>
+  </section>
+{%- endmacro %}
+
+{% macro badge_fiabilite(fiabilite) -%}
+  {% if fiabilite == 'confirme' %}
+    <span class="badge badge-sure">Confirmé</span>
+  {% else %}
+    <span class="badge badge-possible">Information à confirmer</span>
+  {% endif %}
+{%- endmacro %}
+
+{% macro vide(titre, texte) -%}
+  <div class="etat-vide">
+    <h3>{{ titre }}</h3>
+    <p>{{ texte }}</p>
+    {{ caller() if caller }}
+  </div>
+{%- endmacro %}

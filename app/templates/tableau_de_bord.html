@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block titre %}Tableau de bord{% endblock %}
+
+{% block contenu %}
+<section>
+  <span class="surtitre">Tableau de bord</span>
+  <h1 class="titre-page">Bonjour {{ utilisateur.nom }}</h1>
+  <p class="intro">
+    Votre parcours actuel
+    <span class="badge {{ 'badge-rouge' if utilisateur.parcours == 'bac' else 'badge-vert' }}">
+      {{ "Orientation après le bac" if utilisateur.parcours == 'bac' else "Recherche d'emploi" }}
+    </span>
+  </p>
+
+  {% if not profil_complet %}
+    <div class="alerte alerte-info">
+      Votre profil est incomplet. <a href="/profil">Complétez-le</a> pour recevoir des recommandations.
+    </div>
+  {% endif %}
+</section>
+
+<section class="grille-3">
+  {% if utilisateur.parcours == 'bac' %}
+    <a class="tuile" href="/recommandations">
+      <span class="surtitre">Orientation</span>
+      <h3>Mes recommandations</h3>
+      <p>Écoles classées en sûres, possibles et ambitieuses selon votre moyenne.</p>
+    </a>
+    <a class="tuile" href="/calendrier">
+      <span class="surtitre">{{ nb_favoris }} formation(s) en favori</span>
+      <h3>Mon calendrier</h3>
+      <p>Les dates de candidature et de concours de vos formations favorites.</p>
+    </a>
+    <a class="tuile" href="/entrainement">
+      <span class="surtitre">Concours</span>
+      <h3>Entraînement</h3>
+      <p>Anciens sujets en PDF et exercices du même style.</p>
+    </a>
+  {% else %}
+    <a class="tuile" href="/emploi">
+      <span class="surtitre">Emploi</span>
+      <h3>Offres compatibles</h3>
+      <p>Les offres au Maroc et à l'étranger classées selon votre profil.</p>
+    </a>
+    <a class="tuile" href="/candidatures">
+      <span class="surtitre">{{ nb_candidatures }} candidature(s)</span>
+      <h3>Mes candidatures</h3>
+      <p>Le suivi de chaque candidature, de l'envoi à la réponse.</p>
+    </a>
+    <a class="tuile" href="/entretien">
+      <span class="surtitre">Préparation</span>
+      <h3>Simulation d'entretien</h3>
+      <p>Entraînez-vous sur un poste précis avant le vrai rendez-vous.</p>
+    </a>
+  {% endif %}
+  <a class="tuile" href="/profil">
+    <span class="surtitre">Compte</span>
+    <h3>Mon profil</h3>
+    <p>Vos notes, votre filière ou vos compétences, et votre parcours.</p>
+  </a>
+  <a class="tuile" href="/assistant">
+    <span class="surtitre">Questions</span>
+    <h3>Assistant</h3>
+    <p>Posez une question aux agents de Tawjih.</p>
+  </a>
+  <a class="tuile" href="/parametres">
+    <span class="surtitre">Sécurité</span>
+    <h3>Paramètres</h3>
+    <p>Mot de passe et suppression de vos données.</p>
+  </a>
+</section>
+{% endblock %}

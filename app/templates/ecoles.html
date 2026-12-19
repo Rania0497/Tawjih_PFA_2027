@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bandeau, vide %}
+{% block titre %}Écoles{% endblock %}
+
+{% block contenu %}
+{{ bandeau('filieres', 'Orientation après le bac', 'Les écoles', "Seuils, conditions d'accès, frais et contacts, avec la source de chaque information.") }}
+
+<form method="get" action="/ecoles" class="filtres" role="search">
+  <div class="champ">
+    <label for="q">Nom ou sigle</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Par exemple ENSA">
+  </div>
+  <div class="champ">
+    <label for="ville">Ville</label>
+    <select id="ville" name="ville">
+      <option value="">Toutes</option>
+      {% for v in villes %}<option value="{{ v }}" {% if v == ville %}selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="champ">
+    <label for="type">Type</label>
+    <select id="type" name="type">
+      <option value="">Public et privé</option>
+      <option value="public" {% if type == 'public' %}selected{% endif %}>Public</option>
+      <option value="prive" {% if type == 'prive' %}selected{% endif %}>Privé</option>
+    </select>
+  </div>
+  <div class="champ champ-bouton">
+    <button type="submit" class="btn btn-rouge">Rechercher</button>
+    {% if q or ville or type %}<a href="/ecoles" class="lien-simple">Effacer</a>{% endif %}
+  </div>
+</form>
+
+<section>
+  <p class="petit">{{ ecoles | length }} école(s) trouvée(s)</p>
+  <div class="grille-3">
+    {% for e in ecoles %}
+      <a class="tuile" href="/ecoles/{{ e.id }}">
+        <span class="surtitre">{{ e.ville or "Ville non renseignée" }}</span>
+        <h3>{{ e.sigle or e.nom }}</h3>
+        <p>{{ e.nom }}</p>
+        <div class="badges">
+          <span class="badge">{{ "Public" if e.type == 'public' else "Privé" }}</span>
+          <span class="badge">{{ nb_formations.get(e.id, 0) }} formation(s)</span>
+        </div>
+      </a>
+    {% else %}
+      {% call vide("Aucune école trouvée", "Essayez un autre nom ou retirez un filtre.") %}{% endcall %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

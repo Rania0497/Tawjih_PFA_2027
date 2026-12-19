@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titre %}{{ offre.titre }}{% endblock %}
+
+{% block contenu %}
+<nav class="fil" aria-label="Fil d'Ariane"><a href="/emploi">Emploi</a> <span aria-hidden="true">/</span> {{ offre.titre }}</nav>
+
+<section class="presentation">
+  <div class="presentation-texte">
+    <span class="surtitre">{{ offre.type_contrat or "Offre d'emploi" }}</span>
+    <h1 class="titre-page">{{ offre.titre }}</h1>
+    <p><strong>{{ offre.entreprise or "Entreprise non précisée" }}</strong>, {{ offre.ville or "" }} {{ offre.pays or "" }}</p>
+    {% if offre.description %}<p>{{ offre.description }}</p>{% endif %}
+    {% if offre.competences_requises %}
+      <h3>Compétences demandées</h3>
+      <div class="badges">{% for c in offre.competences_requises %}<span class="badge">{{ c }}</span>{% endfor %}</div>
+    {% endif %}
+    <p class="petit">Source <a href="{{ offre.lien_offre }}" rel="noopener" target="_blank">{{ source.nom }}</a></p>
+  </div>
+  <aside class="encadre" aria-labelledby="titre-contacts">
+    <h3 id="titre-contacts">Contacts officiels</h3>
+    <p><strong>E-mail de candidature</strong> {{ offre.email_officiel or "non publié" }}</p>
+    <p><strong>Page carrière</strong> {% if offre.page_carriere %}<a href="{{ offre.page_carriere }}" rel="noopener" target="_blank">ouvrir</a>{% else %}non publiée{% endif %}</p>
+    <p><strong>Recruteur</strong> {% if offre.lien_profil_recruteur %}<a href="{{ offre.lien_profil_recruteur }}" rel="noopener" target="_blank">voir son profil public</a>{% else %}non indiqué{% endif %}</p>
+    <p class="petit">Tawjih affiche seulement les contacts publiés par l'entreprise.</p>
+  </aside>
+</section>
+
+<section class="carte carte-verte">
+  <h2>Préparer ma candidature</h2>
+  <p>L'atelier de candidature (score de compatibilité, CV adapté, lettre de motivation et envoi après votre validation) arrive aux étapes 17 à 19.</p>
+  <a href="{{ offre.lien_offre }}" rel="noopener" target="_blank" class="btn btn-vert">Voir l'offre d'origine</a>
+</section>
+{% endblock %}

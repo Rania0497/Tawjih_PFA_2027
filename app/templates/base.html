@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tawjih</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+  <a class="aller-contenu" href="#contenu">Aller au contenu</a>
+  <div class="filet" aria-hidden="true"><span></span><span></span></div>
+
+  <header class="entete">
+    <nav class="nav conteneur" aria-label="Navigation principale">
+      <a href="/" class="logo">
+        <span class="logo-nom">Tawjih</span>
+        <span class="logo-slogan">Orientation après le bac et emploi après le diplôme</span>
+      </a>
+      <div class="nav-liens">
+        <a href="/" {% if page == 'accueil' %}class="actif" aria-current="page"{% endif %}>Accueil</a>
+        <a href="/ecoles" {% if page == 'ecoles' %}class="actif" aria-current="page"{% endif %}>Écoles</a>
+        <a href="/emploi" {% if page == 'emploi' %}class="actif" aria-current="page"{% endif %}>Emploi</a>
+        <a href="/assistant" {% if page == 'assistant' %}class="actif" aria-current="page"{% endif %}>Assistant</a>
+        <a href="/a-propos" {% if page == 'a-propos' %}class="actif" aria-current="page"{% endif %}>À propos</a>
+      </div>
+      <div class="nav-compte">
+        {% if utilisateur %}
+          <a href="/tableau-de-bord" class="lien-compte {% if page == 'tableau' %}actif{% endif %}">
+            <span class="pastille" aria-hidden="true">{{ utilisateur.nom[:1] | upper }}</span>{{ utilisateur.nom }}
+          </a>
+          <form method="post" action="/deconnexion">
+            <button type="submit" class="btn btn-contour btn-petit">Se déconnecter</button>
+          </form>
+        {% else %}
+          <span class="etiquette-invite">Mode invité</span>
+          <a href="/connexion" class="lien-simple">Se connecter</a>
+          <a href="/inscription" class="btn btn-vert">Créer un compte</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <div class="zellige">
+    <main class="colonne" id="contenu">
+      {% if message %}
+        <div class="alerte alerte-{{ message.genre }}" role="status">{{ message.texte }}</div>
+      {% endif %}
+      {% block contenu %}{% endblock %}
+    </main>
+  </div>
+
+  <footer class="pied">
+    <div class="conteneur pied-contenu">
+      <span>Réalisé par <strong>BENNANI Rania &amp; ERRAKI Yousra</strong>, 2026-2027</span>
+      <span class="pied-liens">
+        <a href="/a-propos">À propos et crédits photos</a>
+        <a href="/confidentialite">Confidentialité</a>
+        <a href="/conditions">Conditions d'utilisation</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

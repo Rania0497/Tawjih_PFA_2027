@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "_macros.html" import bloc_photo %}
+
+{% block contenu %}
+<section class="hero">
+  {{ bloc_photo('accueil', "Bibliothèque universitaire de l'Université Cadi Ayyad à Marrakech", 'photo-fond') }}
+  <div class="hero-carte">
+    <span class="surtitre">Du bac au premier emploi</span>
+    <h1>Trouvez votre école et votre métier en toute clarté</h1>
+    <p>Tawjih rassemble les écoles, les seuils, les concours et les offres d'emploi, puis les compare à votre profil en expliquant chaque recommandation.</p>
+    <div class="boutons">
+      <a href="/ecoles" class="btn btn-rouge">Je cherche une école</a>
+      <a href="/emploi" class="btn btn-vert">Je cherche un emploi</a>
+    </div>
+  </div>
+</section>
+
+<section class="presentation">
+  <div class="presentation-texte">
+    <span class="surtitre">Présentation</span>
+    <h2>Qu'est-ce que Tawjih</h2>
+    <p>Tawjih signifie « orientation » en arabe. C'est un site gratuit qui accompagne les jeunes Marocains à deux moments importants, le choix d'une école après le bac et la recherche d'un emploi après le diplôme.</p>
+    <p>Plusieurs agents d'intelligence artificielle travaillent ensemble. Chacun a un rôle précis, collecter les informations, les vérifier, les comparer à votre profil et vous aider à candidater.</p>
+    <p>Tawjih ne décide pas à votre place. Il vous donne des pistes claires, expliquées et sourcées. Quand une information n'est pas vérifiée, il l'indique.</p>
+  </div>
+  <aside class="encadre" aria-labelledby="titre-contenu">
+    <h3 id="titre-contenu">Ce que vous trouvez sur Tawjih</h3>
+    <p><strong>Les écoles</strong> avec seuils, frais, bourse et contacts</p>
+    <p><strong>Les anciens concours</strong> en PDF et des exercices d'entraînement</p>
+    <p><strong>Les offres d'emploi</strong> au Maroc et à l'étranger</p>
+    <p><strong>Un CV adapté</strong> à chaque offre choisie</p>
+    <p><strong>Une simulation d'entretien</strong> avant le vrai rendez-vous</p>
+  </aside>
+</section>
+
+<hr>
+
+<section>
+  <span class="surtitre">Deux parcours</span>
+  <h2>Où en êtes-vous</h2>
+  <p class="intro">Choisissez votre situation. Vous pourrez changer de parcours à tout moment.</p>
+  <div class="grille-2">
+    <article class="carte carte-rouge">
+      <h3>Je viens d'avoir mon bac</h3>
+      <p>Indiquez votre filière, vos notes, votre ville et votre budget. Tawjih vous propose des écoles classées selon vos chances, avec les seuils, les frais, la bourse et les contacts.</p>
+      <div class="badges">
+        <span class="badge badge-sure">Sûre</span>
+        <span class="badge badge-possible">Possible</span>
+        <span class="badge badge-ambitieuse">Ambitieuse</span>
+      </div>
+      <a href="/ecoles" class="btn btn-rouge">Trouver mon école</a>
+    </article>
+    <article class="carte carte-verte">
+      <h3>J'ai un diplôme et je cherche un emploi</h3>
+      <p>Renseignez votre profil. Tawjih trouve les offres compatibles au Maroc ou à l'étranger, adapte votre CV et votre lettre, puis envoie la candidature après votre validation.</p>
+      <div class="badges">
+        <span class="badge">Score de compatibilité</span>
+        <span class="badge">CV adapté</span>
+        <span class="badge">Entretien</span>
+      </div>
+      <a href="/emploi" class="btn btn-vert">Trouver mon emploi</a>
+    </article>
+  </div>
+</section>
+
+<hr>
+
+<section>
+  <span class="surtitre">Comment ça marche</span>
+  <h2>Trois étapes simples</h2>
+  <p class="intro">Vous avancez à votre rythme, en cliquant sur les propositions ou en écrivant librement.</p>
+  <ol class="etapes">
+    <li>
+      {{ bloc_photo('etape-1', "Faculté des Sciences et Techniques de Marrakech") }}
+      <span class="surtitre">Étape 1</span>
+      <h3>Présentez-vous</h3>
+      <p>Vos notes et votre filière pour une école, ou votre domaine et vos compétences pour un emploi.</p>
+    </li>
+    <li>
+      {{ bloc_photo('etape-2', "Façade de la bibliothèque universitaire de Marrakech") }}
+      <span class="surtitre">Étape 2</span>
+      <h3>Les agents analysent</h3>
+      <p>Ils comparent votre profil aux écoles ou aux offres et vérifient chaque information à sa source.</p>
+    </li>
+    <li>
+      {{ bloc_photo('etape-3', "Patio d'une faculté de l'Université Cadi Ayyad") }}
+      <span class="surtitre">Étape 3</span>
+      <h3>Passez à l'action</h3>
+      <p>Recommandations expliquées, calendrier des concours ou candidatures prêtes à envoyer.</p>
+    </li>
+  </ol>
+</section>
+
+{% if not utilisateur %}
+<hr>
+<section>
+  <span class="surtitre">Avec ou sans compte</span>
+  <h2>Vous choisissez</h2>
+  <p class="intro">La recherche d'écoles et d'offres est accessible sans compte. Le compte sert à sauvegarder votre profil, vos favoris, vos recommandations et vos candidatures.</p>
+  <div class="grille-2">
+    <div class="carte carte-rouge">
+      <h3>Continuer en invité</h3>
+      <p>Vous commencez tout de suite. Rien n'est sauvegardé quand vous quittez le site.</p>
+      <a href="/ecoles" class="btn btn-contour">Continuer sans compte</a>
+    </div>
+    <div class="carte carte-verte">
+      <h3>Créer un compte</h3>
+      <p>Vous retrouvez votre profil, vos favoris, votre calendrier de concours et le suivi de vos candidatures.</p>
+      <a href="/inscription" class="btn btn-vert">Créer mon compte</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

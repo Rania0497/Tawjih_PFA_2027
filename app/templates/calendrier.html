@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import vide %}
+{% block titre %}Mon calendrier{% endblock %}
+
+{% block contenu %}
+<section>
+  <span class="surtitre">Orientation</span>
+  <h1 class="titre-page">Mon calendrier</h1>
+  <p class="intro">Les dates de candidature et de concours des formations que vous avez ajoutées en favori.</p>
+
+  {% if lignes %}
+    <div class="tableau-conteneur">
+      <table>
+        <caption class="petit">Dates par formation favorite</caption>
+        <thead><tr><th scope="col">École</th><th scope="col">Formation</th><th scope="col">Ouverture</th><th scope="col">Clôture</th><th scope="col">Concours</th></tr></thead>
+        <tbody>
+          {% for formation, ecole, cal in lignes %}
+            <tr>
+              <td><a href="/ecoles/{{ ecole.id }}">{{ ecole.sigle or ecole.nom }}</a></td>
+              <td>{{ formation.nom }}</td>
+              <td>{{ cal.date_ouverture.strftime('%d/%m/%Y') if cal and cal.date_ouverture else "à venir" }}</td>
+              <td>{{ cal.date_cloture.strftime('%d/%m/%Y') if cal and cal.date_cloture else "à venir" }}</td>
+              <td>{{ cal.date_concours.strftime('%d/%m/%Y') if cal and cal.date_concours else "à venir" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="aide">« À venir » signifie que les dates n'ont pas encore été publiées ou collectées.</p>
+  {% else %}
+    {% call vide("Aucun favori pour l'instant", "Ajoutez des formations en favori depuis la fiche d'une école pour voir leurs dates ici.") %}
+      <a href="/ecoles" class="btn btn-rouge">Parcourir les écoles</a>
+    {% endcall %}
+  {% endif %}
+</section>
+{% endblock %}

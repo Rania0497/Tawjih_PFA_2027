@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import vide %}
+{% block titre %}{{ titre }}{% endblock %}
+
+{% block contenu %}
+<section>
+  <span class="surtitre">Bientôt disponible</span>
+  <h1 class="titre-page">{{ titre }}</h1>
+  <p class="intro">{{ description }}</p>
+  {% call vide("Cette fonction est en cours de construction", "Elle sera activée à la " ~ etape ~ ".") %}
+    <a href="/" class="btn btn-contour">Retour à l'accueil</a>
+  {% endcall %}
+</section>
+{% endblock %}

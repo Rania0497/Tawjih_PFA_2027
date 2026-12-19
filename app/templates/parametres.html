@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titre %}Paramètres{% endblock %}
+
+{% block contenu %}
+<section>
+  <span class="surtitre">Compte</span>
+  <h1 class="titre-page">Paramètres</h1>
+  <p class="intro">Adresse e-mail du compte <strong>{{ utilisateur.email }}</strong></p>
+</section>
+
+<section class="carte carte-verte">
+  <h2>Changer le mot de passe</h2>
+  <form method="post" action="/parametres/mot-de-passe" class="formulaire">
+    <label for="actuel">Mot de passe actuel</label>
+    <input id="actuel" name="actuel" type="password" autocomplete="current-password" required>
+    <label for="nouveau">Nouveau mot de passe</label>
+    <input id="nouveau" name="nouveau" type="password" minlength="8" autocomplete="new-password" required>
+    <label for="confirmation">Confirmer le nouveau mot de passe</label>
+    <input id="confirmation" name="confirmation" type="password" minlength="8" autocomplete="new-password" required>
+    <button type="submit" class="btn btn-vert">Enregistrer</button>
+  </form>
+</section>
+
+<section class="carte carte-rouge">
+  <h2>Supprimer mon compte</h2>
+  <p>Votre compte, vos profils, vos favoris, vos candidatures et votre historique seront supprimés définitivement. Cette action ne peut pas être annulée.</p>
+  <form method="post" action="/parametres/supprimer" class="formulaire">
+    <label for="confirmation_suppression">Écrivez SUPPRIMER pour confirmer</label>
+    <input id="confirmation_suppression" name="confirmation" autocomplete="off" required>
+    <button type="submit" class="btn btn-rouge">Supprimer définitivement</button>
+  </form>
+</section>
+{% endblock %}
